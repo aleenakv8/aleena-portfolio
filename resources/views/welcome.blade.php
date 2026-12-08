@@ -684,6 +684,14 @@
                 <div class="project-tools">
                     PHP | Laravel | HTML | CSS
                 </div>
+
+                <a href="https://github.com/aleenakv8/aleena-portfolio"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="github-btn">
+                    View on GitHub →
+                </a>
+
             </div>
 
             <!-- Project 6 -->
