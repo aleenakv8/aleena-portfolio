@@ -122,8 +122,8 @@
         }
 
         .profile-image {
-            width: 300px;
-            height: 300px;
+            width: 240px;
+            height: 240px;
             object-fit: cover;
             border-radius: 50%;
             border: 4px solid #eeeeee;
@@ -316,8 +316,8 @@
         }
 
         .hero {
-            padding: 120px 8%;
-            min-height: 75vh;
+            padding: 65px 8%;
+            min-height: auto;
         }
 
         .hero p {
@@ -392,11 +392,13 @@
             .hero {
                 flex-direction: column-reverse;
                 align-items: flex-start;
+                padding: 45px 6%;
+                min-height: auto;
             }
 
             .profile-image {
-                width: 220px;
-                height: 220px;
+                width: 160px;
+                height: 160px;
             }
         }
         /* Mobile Responsive Fix */
@@ -464,7 +466,7 @@
     </style>
     
 </head>
-
+<link rel="icon" type="image/png" href="{{ asset('favicon.png') }}">
 <body>
 
     <nav>
@@ -507,7 +509,7 @@
             </a>
         </div>
 
-            <img src="{{ asset('images/profile.PNG') }}"
+            <img src="{{ asset('images/profile.jpg') }}"
                 alt="Aleena's Profile Photo"
                 class="profile-image">
 
