@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 <p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
 
 <p align="center">
@@ -56,3 +57,37 @@ If you discover a security vulnerability within Laravel, please send an e-mail t
 ## License
 
 The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+=======
+# Aleena K.V. – Personal Portfolio
+
+My personal portfolio website built using Laravel.
+
+## About Me
+
+I am a BCA graduate with professional training in Data Science and Artificial Intelligence.
+
+My interests include Data Analytics, MIS Reporting, Power BI, SQL and Business Intelligence.
+
+## Technologies Used
+
+- PHP
+- Laravel
+- HTML
+- CSS
+- MySQL
+
+## Features
+
+- About Me
+- Education
+- Skills
+- Projects
+- Resume
+- Contact Information
+
+## Developer
+
+Aleena K.V.
+
+GitHub: https://github.com/aleenakv8
+LinkedIn: https://www.linkedin.com/in/aleena-kv/
