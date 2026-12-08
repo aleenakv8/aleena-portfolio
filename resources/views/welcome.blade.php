@@ -22,11 +22,8 @@
         }
 
         .project-card:hover {
-            display: inline-block;
-            width: 48%;
-            vertical-align: top;
-            margin-right: 1%;
-            min-height: 190px;
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
         }
 
         .project-card h3 {
@@ -42,16 +39,11 @@
             margin-bottom: 30px;
         }
 
-        #projects .project-card {
-            display: inline-block;
-            width: 48%;
-            vertical-align: top;
-            margin-right: 1%;
-            min-height: 190px;
-        }
+       
 
         #skills {
             padding: 60px 8%;
+            background: #f7f7f7;
         }
 
         #skills h2 {
@@ -76,6 +68,13 @@
         .skill-box:hover {
             background: #111;
             color: #fff;
+        }
+        .skill-card h3 {
+            margin-bottom: 15px;
+        }
+
+        .skill-card p {
+            line-height: 1.7;
         }
 
 
@@ -179,6 +178,40 @@
             color: #444;
         }
 
+        #education {
+            padding: 60px 8%;
+            
+        }
+
+        .education-title {
+            font-size: 32px;
+            margin-bottom: 30px;
+        }
+
+        .education-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 50px;
+        }
+
+        .education-item h3 {
+            font-size: 20px;
+            margin-bottom: 12px;
+        }
+
+        .education-item p {
+            color: #666;
+            line-height: 1.7;
+        }
+
+        @media (max-width: 768px) {
+            .education-container {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+        }
+
+
         .skills-intro {
             color: #666;
             margin-bottom: 25px;
@@ -187,39 +220,36 @@
 
         .skills-container {
             display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 20px;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
         }
 
-        .skill-box {
+        .skill-card {
             padding: 25px;
             border: 1px solid #ddd;
             border-radius: 8px;
-            background: white;
+            background: #fff;
             transition: 0.3s;
         }
 
-        .skill-box:hover {
+        .skill-card:hover {
             background: #111;
-            color: white;
+            color: #fff;
             transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
         }
 
-        .skill-box p {
-            margin-top: 12px;
-            line-height: 1.7;
-            color: #666;
+        .skill-card:hover p {
+            color: #fff;
         }
-
-        .skill-box:hover p {
-            color: #ddd;
-        }
+        
 
         @media (max-width: 768px) {
             .skills-container {
                 grid-template-columns: 1fr;
             }
         }
+                
 
         #projects {
             padding: 80px 8%;
@@ -239,8 +269,9 @@
 
         .projects-container {
             display: grid;
-            grid-template-columns: repeat(2, 1fr);
+            grid-template-columns: repeat(3, 1fr);
             gap: 25px;
+            align-items: stretch;
         }
 
         .project-card {
@@ -261,6 +292,17 @@
             color: #888;
             letter-spacing: 2px;
         }
+
+        .project-status {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 6px 12px;
+            border: 1px solid #999;
+            border-radius: 20px;
+            font-size: 12px;
+            color: #666;
+        }
+
 
         .project-card h3 {
             margin: 18px 0 12px;
@@ -448,6 +490,10 @@
             .skills-container {
                 grid-template-columns: 1fr;
             }
+            .contact-links a i {
+                margin-right: 8px;
+                font-size: 18px;
+            }
 
             #about,
             #education,
@@ -464,9 +510,11 @@
         }
 
     </style>
-    
+   <link rel="icon" type="image/png" href="{{ asset('favicon.png') }}"> 
+   <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
-<link rel="icon" type="image/png" href="{{ asset('favicon.png') }}">
+
 <body>
 
     <nav>
@@ -521,40 +569,46 @@
 
         <h2>About Me</h2>
 
+
         <p class="about-description">
-            Hello! I'm Aleena K.V., a BCA graduate with
+            Hello! I'm Aleena K.V , a BCA graduate with
             professional training in Data Science and AI.
+            I am interested in MIS reporting, data analytics
+            and business intelligence.
+        </p>
 
-            I am interested in MIS reporting, data analytics,
-            business intelligence and web development.
-
+        <p class="about-description">
             I have knowledge of Excel, Power BI, SQL and Python.
-            I enjoy analysing data, creating meaningful reports
-            and developing practical solutions.
-
-            Currently, I am expanding my knowledge of PHP
-            and Laravel through hands-on projects.
+            I enjoy analysing data, preparing meaningful reports
+            and developing practical solutions. Currently, I am
+            expanding my web development skills through hands-on
+            PHP and Laravel projects.
         </p>
+
 
     </section>
 
-    <section id="education" style="padding: 60px 8%;">
 
-        <h2 style="font-size: 32px; margin-bottom: 25px;">
-            Education
-        </h2>
+    <section id="education">
 
-        <h3>Bachelor of Computer Applications (BCA)</h3>
-        <p style="color: #666; margin-top: 10px;">
-            Graduation
-        </p>
+        <h2 class="education-title">Education</h2>
 
-        <h3 style="margin-top: 30px;">Data Science with AI</h3>
-        <p style="color: #666; margin-top: 10px;">
-            Professional Training
-        </p>
+        <div class="education-container">
+
+            <div class="education-item">
+                <h3>Bachelor of Computer Applications (BCA)</h3>
+                <p>Graduation</p>
+            </div>
+
+            <div class="education-item">
+                <h3>Data Science with AI</h3>
+                <p>Professional Training</p>
+            </div>
+
+        </div>
 
     </section>
+
 
 
     <section id="skills">
@@ -566,34 +620,41 @@
             and development.
         </p>
 
+
         <div class="skills-container">
 
-            <div class="skill-box">
-                <h3>Data & Reporting</h3>
-                <p>Excel | MIS Reporting | Data Cleaning</p>
+            <div class="skill-card">
+                <h3>Excel & MIS Reporting</h3>
+                <p>Advanced Excel, Pivot Tables, Power Query, VLOOKUP, XLOOKUP, Data Cleaning</p>
             </div>
 
-            <div class="skill-box">
+            <div class="skill-card">
                 <h3>Business Intelligence</h3>
-                <p>Power BI | Data Visualization | Dashboards</p>
+                <p>Power BI, Tableau, Data Visualization, Dashboard Development, Matplotlib</p>
             </div>
 
-            <div class="skill-box">
-                <h3>Database</h3>
-                <p>SQL | MySQL</p>
+            <div class="skill-card">
+                <h3>Database Management</h3>
+                <p>SQL, MySQL, Data Querying, Database Management</p>
             </div>
 
-            <div class="skill-box">
-                <h3>Programming</h3>
-                <p>Python | PHP</p>
+            <div class="skill-card">
+                <h3>Programming & Data Analysis</h3>
+                <p>Python, Pandas, NumPy, Data Analysis</p>
             </div>
 
-            <div class="skill-box">
-                <h3>Web Development</h3>
-                <p>HTML | CSS | Laravel</p>
+            <div class="skill-card">
+                <h3>AI & Machine Learning</h3>
+                <p>Machine Learning, Deep Learning, TensorFlow, Scikit-learn</p>
+            </div>
+
+            <div class="skill-card">
+                <h3>Web Development & Automation</h3>
+                <p>Flask, Django, Selenium, BeautifulSoup</p>
             </div>
 
         </div>
+
 
     </section>
 
@@ -673,6 +734,7 @@
                 <div class="project-tools">
                     Python | Rasa | NLP
                 </div>
+                <span class="project-status">Coming Soon</span>
             </div>
 
             <div class="project-card">
@@ -755,25 +817,30 @@
         </h2>
 
         <p style="font-size: 17px; margin-bottom: 20px;">
-            I am open to entry-level opportunities in MIS,
-            Reporting and Data Analytics.
+            Interested in working together or discussing an opportunity?
+            Feel free to connect with me.
         </p>
 
         <div class="contact-links">
 
+
             <a href="mailto:aleenakv8@gmail.com">
+                <i class="fa-solid fa-envelope"></i>
                 Email Me
             </a>
 
             <a href="https://www.linkedin.com/in/aleena-kv/"
             target="_blank" rel="noopener noreferrer">
+                <i class="fa-brands fa-linkedin"></i>
                 LinkedIn
             </a>
 
             <a href="https://github.com/aleenakv8"
             target="_blank" rel="noopener noreferrer">
+                <i class="fa-brands fa-github"></i>
                 GitHub
             </a>
+
 
         </div>
 
