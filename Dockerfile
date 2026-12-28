@@ -1,4 +1,19 @@
 
+# Stage 1: Build frontend assets
+FROM node:22-alpine AS frontend
+
+WORKDIR /app
+
+COPY package.json package-lock.json ./
+
+RUN npm ci
+
+COPY . .
+
+RUN npm run build
+
+
+# Stage 2: Laravel application
 FROM php:8.4-apache
 
 # Install PHP dependencies and extensions
@@ -8,9 +23,9 @@ RUN apt-get update && apt-get install -y \
     libonig-dev \
     libxml2-dev \
     libzip-dev \
-    libsqlite3-dev \
+    default-libmysqlclient-dev \
     && docker-php-ext-install \
-    curl mbstring dom xml pdo_sqlite zip bcmath \
+    curl mbstring dom xml pdo_mysql zip bcmath \
     && a2enmod rewrite \
     && rm -rf /var/lib/apt/lists/*
 
@@ -21,6 +36,9 @@ WORKDIR /var/www/html
 
 # Copy Laravel project
 COPY . .
+
+# Copy Vite production assets
+COPY --from=frontend /app/public/build ./public/build
 
 # Install Laravel dependencies
 RUN composer install --no-dev --optimize-autoloader --no-interaction \
