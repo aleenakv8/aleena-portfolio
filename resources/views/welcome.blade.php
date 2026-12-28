@@ -4,730 +4,118 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Portfolio</title>
+    <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <style>
+    <title>Aleena K V | Portfolio - Data Analyst & AI Enthusiast</title>
 
+    <meta name="description" content="Explore Aleena K V's portfolio, featuring skills, projects, education, and experience in Data Analytics, Python, SQL, Excel, Power BI, and AI.">
 
-        .project-card {
-            padding: 30px;
-            border: 1px solid #ddd;
-            border-radius: 8px;
-            background: white;
-            transition: 0.3s;
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 
-            display: flex;
-            flex-direction: column;
-            height: 100%;
-        }
+    <link rel="icon" type="image/png" href="/optimized/favicon.png?v=4">
 
-        .project-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
-        }
-        .project-tools {
-        margin-top: auto;
-        padding-top: 20px;
-        border-top: 1px solid #eee;
-        font-size: 13px;
-        color: #777;
-        }
-
-        .project-card .github-btn {
-            align-self: flex-start;
-        }    
- 
-
-        #skills {
-            padding: 60px 8%;
-            background: #ffffff;
-        }
-
-        #skills h2 {
-            margin-bottom: 30px;
-        }
-
-        .skill-card h3 {
-            margin-bottom: 15px;
-        }
-
-        .skill-card p {
-            line-height: 1.7;
-        }
-
-
-        #contact {
-            padding: 70px 8%;
-            background: #ffffff;
-        }
-
-        #contact h2 {
-            font-size: 32px;
-            margin-bottom: 20px;
-        }
-
-        #contact p {
-            color: #555;
-            line-height: 1.8;
-        }
-
-        .contact-links {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 18px;
-            margin-top: 30px;
-        }
-
-        .contact-links a {
-            display: inline-block;
-            padding: 14px 25px;
-            border: 1px solid #111;
-            color: #111;
-            background: #fff;
-            text-decoration: none;
-            border-radius: 6px;
-            transition: 0.3s;
-        }
-        .contact-links a i {
-            margin-right: 8px;
-        }
-        .contact-links a:hover {
-            background: #111;
-            color: #fff;
-        }
-        @media (max-width: 768px) {
-            #contact {
-                padding: 50px 6%;
-            }
-
-            .contact-links {
-                flex-direction: column;
-                align-items: flex-start;
-            }
-        }
-
-        .hero {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 40px;
-        }
-
-        .hero-content {
-            flex: 1;
-        }
-
-        .profile-image {
-            width: 240px;
-            height: 240px;
-            object-fit: cover;
-            border-radius: 50%;
-            border: 4px solid #eeeeee;
-        }
-
-
-        .hero a {
-            display: inline-block;
-            padding: 13px 25px;
-            text-decoration: none;
-            margin-right: 10px;
-            margin-top: 10px;
-            border: 1px solid #111;
-        }
-
-        .hero .projects-btn {
-            background: #111;
-            color: white;
-        }
-
-        .hero .resume-btn {
-            background: white;
-            color: #111;
-        }
-
-        .hero .resume-btn:hover {
-            background: #111;
-            color: white;
-        }
-
-
-        .about-section {
-            padding: 45px 8%;
-            background: #f7f7f7;
-        }
-
-        .about-section h2 {
-            font-size: 32px;
-            margin-bottom: 18px;
-        }
-
-        .section-subtitle {
-            letter-spacing: 3px;
-            font-size: 12px;
-            color: #777;
-            margin-bottom: 10px;
-        }
-
-        .about-description {
-            font-size: 17px;
-            line-height: 1.9;
-            max-width: 750px;
-            color: #444;
-        }
-
-        #education {
-            padding: 30px 8%;
-            margin-top: 0;
-            
-        }
-
-        .education-title {
-            font-size: 32px;
-            margin-bottom: 20px;
-        }
-
-        .education-container {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 30px;
-        }
-
-        .education-item h3 {
-            font-size: 20px;
-            margin-bottom: 12px;
-        }
-
-        .education-item p {
-            color: #666;
-            line-height: 1.7;
-        }
-
-        @media (max-width: 768px) {
-            .education-container {
-                grid-template-columns: 1fr;
-                gap: 25px;
-            }
-        }
-
-        /* Professional Experience */
-
-        #experience {
-            padding: 60px 8%;
-            background: #f7f7f7;
-        }
-
-        .experience-title {
-            font-size: 32px;
-            margin-bottom: 15px;
-        }
-
-        .experience-intro {
-            color: #666;
-            margin-bottom: 30px;
-            line-height: 1.7;
-        }
-
-        .experience-container {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 22px;
-        }
-
-        .experience-item {
-            padding: 25px;
-            border: 1px solid #ddd;
-            border-radius: 8px;
-            background: #fff;
-            transition: 0.3s;
-        }
-
-        .experience-item:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
-        }
-
-        .experience-date {
-            color: #777;
-            font-size: 13px;
-        }
-
-        .experience-item h3 {
-            margin: 12px 0 6px;
-            font-size: 20px;
-        }
-
-        .experience-item h4 {
-            color: #555;
-            margin-bottom: 15px;
-        }
-
-        .experience-item ul {
-            padding-left: 20px;
-            color: #555;
-            line-height: 1.8;
-        }
-
-        @media (max-width: 768px) {
-            .experience-container {
-                grid-template-columns: 1fr;
-            }
-        }
-        /* Professional Development alignment */
-
-        #development {
-            padding: 60px 8%;
-            background: #fff;
-        }
-
-        #development h2 {
-            font-size: 32px;
-            margin-bottom: 25px;
-        }
-
-        #development .experience-container {
-            display: grid;
-            grid-template-columns: 1fr;
-        }
-
-        #development .experience-item {
-            width: 100%;
-        }
-        #certifications {
-            padding: 45px 8%;
-            
-            background: #f7f7f7;
-            
-        }
-
-        #certifications h2 {
-            font-size: 32px;
-            margin-bottom: 25px;
-        }
-
-        .certifications-container {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 20px;
-        }
-
-        .certification-item {
-            padding: 22px;
-            background: #fff;
-            border: 1px solid #ddd;
-            border-radius: 8px;
-        }
-
-        .certification-item h3 {
-            font-size: 18px;
-            margin-bottom: 10px;
-        }
-
-        .certification-item p {
-            color: #666;
-            line-height: 1.6;
-        }
-
-        @media (max-width: 768px) {
-            .certifications-container {
-                grid-template-columns: 1fr;
-            }
-        }
-
-
-        .skills-intro {
-            color: #666;
-            margin-bottom: 25px;
-            margin-top: 12px;
-        }
-
-        .skills-container {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 25px;
-        }
-
-        .skill-card {
-            padding: 25px;
-            border: 1px solid #ddd;
-            border-radius: 8px;
-            background: #fff;
-            transition: 0.3s;
-        }
-
-        .skill-card:hover {
-            background: #111;
-            color: #fff;
-            transform: translateY(-5px);
-            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
-        }
-
-        .skill-card:hover p {
-            color: #fff;
-        }
-        
-
-        @media (max-width: 768px) {
-            .skills-container {
-                grid-template-columns: 1fr;
-            }
-        }
-                
-
-        #projects {
-            padding: 80px 8%;
-            background: #f7f7f7;
-        }
-
-        #projects h2 {
-            font-size: 32px;
-            margin-bottom: 15px;
-        }
-
-        .projects-intro {
-            color: #666;
-            margin-bottom: 35px;
-            line-height: 1.7;
-        }
-
-        .projects-container {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 25px;
-            align-items: stretch;
-        }
-
-        .project-number {
-            font-size: 13px;
-            color: #888;
-            letter-spacing: 2px;
-        }
-
-        .project-status {
-            display: inline-block;
-            margin-top: 15px;
-            padding: 6px 12px;
-            border: 1px solid #999;
-            border-radius: 20px;
-            font-size: 12px;
-            color: #666;
-        }
-
-
-        .project-card h3 {
-            margin: 18px 0 12px;
-            font-size: 21px;
-        }
-
-        .project-card p {
-            color: #555;
-            line-height: 1.8;
-        }
-
-
-        /* Projects Responsive Design */
-
-        @media (max-width: 1024px) {
-            .projects-container {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
-
-        @media (max-width: 768px) {
-            .skills-container,
-            .projects-container {
-                grid-template-columns: 1fr;
-            }
-
-            #projects {
-                padding: 50px 6%;
-            }
-
-            .project-card {
-                padding: 22px;
-            }
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: Arial, sans-serif;
-            background: #ffffff;
-            color: #111111;
-        }
-
-        nav {
-            padding: 25px 8%;
-            display: flex;
-            justify-content: space-between;
-            border-bottom: 1px solid #eeeeee;
-        }
-
-        nav h2 {
-            font-size: 22px;
-        }
-
-        nav a {
-            color: #111111;
-            text-decoration: none;
-            margin-left: 20px;
-        }
-
-        .hero {
-            padding: 65px 8%;
-            min-height: auto;
-        }
-
-        .hero p {
-            color: #666666;
-            margin-bottom: 20px;
-        }
-
-        .hero h1 {
-            font-size: 52px;
-            margin-bottom: 20px;
-        }
-
-        .hero h3 {
-            font-size: 24px;
-            font-weight: normal;
-            color: #555555;
-            margin-bottom: 30px;
-        }
-
-        footer {
-            padding: 25px 8%;
-            border-top: 1px solid #eeeeee;
-            background: #f7f7f7;
-            color: #666;
-            text-align: center;
-            line-height: 1.8;
-            font-size: 14px;
-        }
-
-        .github-btn {
-            display: inline-block;
-            margin-top: 20px;
-            padding: 10px 18px;
-            border: 1px solid #111;
-            color: #111;
-            text-decoration: none;
-            font-size: 14px;
-            transition: 0.3s;
-        }
-
-        .github-btn:hover {
-            background: #111;
-            color: white;
-        }
-        @media (max-width: 768px) {
-            #projects .project-card {
-                width: 100%;
-                margin-right: 0;
-            }
-
-            nav {
-                flex-direction: column;
-                gap: 15px;
-            }
-
-            nav a {
-                margin-left: 0;
-                margin-right: 12px;
-            }
-
-            .hero h1 {
-                font-size: 36px;
-            }
-
-            .hero {
-                padding: 80px 8%;
-            }
-
-            .profile-image {
-                width: 160px;
-                height: 160px;
-            }
-        }
-        @media (max-width: 768px) {
-            nav {
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 15px;
-                padding: 18px 6%;
-            }
-
-            nav div {
-                display: flex;
-                flex-wrap: wrap;
-                gap: 12px 16px;
-                width: 100%;
-            }
-
-            nav a {
-                margin: 0;
-                font-size: 13px;
-            }
-        }
-
-
-
-        /* Navigation and section layout */
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        nav {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            min-height: 75px;
-            background: #fff;
-            z-index: 1000;
-            align-items: center;
-        }
-
-        /* Keep content below fixed navigation */
-        section {
-            min-height: auto;
-            height: auto;
-            overflow: visible;
-            scroll-margin-top: 85px;
-        }
-
-        /* Home section spacing */
-        .hero {
-            margin-top: 75px;
-        }
-
-        /* Mobile layout */
-        @media (max-width: 768px) {
-            nav {
-                height: auto;
-                min-height: 75px;
-            }
-
-            .hero {
-                margin-top: 100px;
-            }
-
-            section {
-                scroll-margin-top: 120px;
-            }
-        }
-    </style>
-    <link rel="icon" type="image/png" href="/favicon.png?v=3">
-   <link rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
 
 <body>
 
-    <nav>
-        <h2>My Portfolio</h2>
+<!-- NAVIGATION BAR -->
+<nav class="main-nav">
+    <span class="nav-logo">Aleena K.V.</span>
 
-        <div>
-            <a href="#home">Home</a>
-            <a href="#about">About</a>
-            <a href="#education">Education</a>
-            <a href="#experience">Experience</a>
-            <a href="#certifications">Certifications</a>
-            <a href="#skills">Skills</a>
-            <a href="#projects">Projects</a>
-            <a href="#contact">Contact</a>
-        </div>
-    </nav>
+    <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#education">Education</a>
+        <a href="#certifications">Certifications</a>
+        <a href="#contact">Contact</a>
+    </div>
+</nav>
 
+<main>
 
-    <section class="hero" id="home">
+<!-- HOME SECTION -->
+<section class="hero" id="home">
 
-        <div class="hero-content">
+    <div class="hero-content">
 
-            <p>WELCOME TO MY PORTFOLIO</p>
+        <p class="hero-subtitle">WELCOME TO MY PORTFOLIO</p>
 
-            <h1>Hello, I'm Aleena.K.V.</h1>
+        <h1>Hello, I'm Aleena K.V.</h1>
 
-            <h3>Aspiring MIS & Reporting Analyst | Data Analytics Enthusias</h3>
+        <p class="hero-role">MIS & Reporting Analyst | Data Analytics Enthusiast</p>
 
-            <p>
-                I am a BCA graduate with a background in Data Science and AI,
-                passionate about data analysis, MIS reporting, and transforming
-                data into meaningful insights.
-            </p>
+        <p class="hero-description">
+            I am a BCA graduate with professional training in Data Science
+            and Artificial Intelligence, interested in MIS reporting,
+            data analytics, and business intelligence. I enjoy working
+            with data to generate meaningful insights and support
+            informed business decisions.
+        </p>
+
+        <div class="hero-buttons">
 
             <a href="#projects" class="projects-btn">
                 View My Projects
             </a>
+
             <a href="{{ asset('images/Aleena_KV_resume.pdf') }}"
-            class="resume-btn"
-            target="_blank"
-            rel="noopener noreferrer">
+               class="resume-btn"
+               target="_blank"
+               rel="noopener noreferrer">
                 View My Resume
             </a>
+
         </div>
 
-            <img src="{{ asset('images/profile.jpg') }}"
-                alt="Aleena's Profile Photo"
-                class="profile-image">
+    </div>
 
-    </section>
+    <div class="hero-image-container">
+        <img src="{{ asset('images/profile.webp') }}"
+            alt="Aleena's Profile Photo"
+            class="profile-image"
+            fetchpriority="high"
+            decoding="async">
+    </div>
 
-    <section id="about" class="about-section">
+</section>
 
-        <p class="section-subtitle">GET TO KNOW ME</p>
+<!-- ABOUT SECTION -->
+<section id="about" class="about-section">
 
-        <h2>About Me</h2>
+    <p class="section-subtitle">GET TO KNOW ME</p>
 
+    <h2>About Me</h2>
+
+    <div class="about-container">
 
         <p class="about-description">
-            Hello! I'm Aleena K.V , a BCA graduate with
-            professional training in Data Science and AI.
-            I am interested in MIS reporting, data analytics
-            and business intelligence.
+            Hello! I'm Aleena K.V., a BCA graduate with professional
+            training in Data Science and Artificial Intelligence.
+            I am passionate about MIS reporting, data analytics,
+            and business intelligence, with an interest in turning
+            data into meaningful insights that support business decisions.
         </p>
 
         <p class="about-description">
             I have a foundation in Excel, Power BI, SQL, and Python.
-            I enjoy analysing data, preparing meaningful reports,
-            and creating practical solutions. I am continuously
-            improving my technical skills through hands-on projects
-            and expanding my web development knowledge with PHP
-            and Laravel.
+            I enjoy analysing data, preparing reports, creating
+            dashboards, and working on practical data-driven projects.
+            I am continuously strengthening my technical skills through
+            hands-on learning and expanding my web development knowledge
+            using PHP and Laravel.
         </p>
 
+    </div>
 
-    </section>
+</section>
 
+<!-- EXPERIENCE -->
+    <section id="experience" class="experience-section">
 
-    <section id="education">
-
-        <h2 class="education-title">Education</h2>
-
-        <div class="education-container">
-
-            <div class="education-item">
-                <h3>Bachelor of Computer Applications (BCA)</h3>
-                <p>Bharathiar University, Coimbatore</p>
-                <p>Graduation (2017 – 2020)</p>
-            </div>
-
-            <div class="education-item">
-                <h3>Data Science with AI</h3>
-                <p>Techolas Technology Pvt. Ltd.</p>   
-                <p>Professional Training (6 Months, 2021)</p>
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <section id="experience">
+        <p class="section-subtitle">MY CAREER JOURNEY</p>
 
         <h2 class="experience-title">Professional Experience</h2>
 
@@ -737,339 +125,539 @@
 
         <div class="experience-container">
 
+            <!-- Business Analyst Intern -->
             <div class="experience-item">
-                <span class="experience-date">Mar 2024 – Aug 2024</span>
-                <h3>Python Developer</h3>
-                <h4>Willowy Solutions Pvt. Ltd.</h4>
-                <ul>
-                    <li>Developed two web applications using Python.</li>
-                    <li>Performed website analysis for one project.</li>
-                    <li>Worked on web scraping and data extraction using BeautifulSoup.</li>
-                </ul>
+                <div class="experience-date">
+                    30 JUL 2026 – 27 AUG 2026
+                </div>
+
+                <div class="experience-card">
+                    <h3>Business Analyst Intern</h3>
+                    <h4>Yuva Intern by Henry Harvin</h4>
+
+                    <ul>
+                        <li>Completed a four-week Business Analyst internship.</li>
+                        <li>Submitted all four assigned tasks for evaluation.</li>
+                        <li>Gained practical exposure to Business Analysis concepts and activities.</li>
+                    </ul>
+                </div>
             </div>
 
+            <!-- Python Developer -->
             <div class="experience-item">
-                <span class="experience-date">Feb 2022 – Aug 2023</span>
-                <h3>Junior AI Developer</h3>
-                <h4>RGC Dynamics Better with AI</h4>
-                <ul>
-                    <li>Contributed to the development of a Rasa-based AI chatbot.</li>
-                    <li>Worked on recommendation system development.</li>
-                    <li>Contributed to image-based analysis and quality assurance testing.</li>
-                </ul>
+                <div class="experience-date">
+                    MAR 2024 – AUG 2024
+                </div>
+
+                <div class="experience-card">
+                    <h3>Python Developer</h3>
+                    <h4>Willowy Solutions Pvt. Ltd.</h4>
+
+                    <ul>
+                        <li>Developed two web applications using Python.</li>
+                        <li>Performed website analysis for one project.</li>
+                        <li>Worked on web scraping and data extraction using BeautifulSoup.</li>
+                    </ul>
+                </div>
             </div>
 
+            <!-- Junior AI Developer -->
             <div class="experience-item">
-                <span class="experience-date">Jan 2021 – Jan 2022</span>
-                <h3>Data Scientist Trainee</h3>
-                <h4>Techolas Technology Pvt. Ltd.</h4>
-                <ul>
-                    <li>Worked on a Fruits and Vegetables Defects Detection project using data science techniques.</li>
-                    <li>Developed a mini project on Animal Extinction Prediction.</li>
-                    <li>Applied data analysis and machine learning concepts through practical project work.</li>
-                </ul>
+                <div class="experience-date">
+                    FEB 2022 – AUG 2023
+                </div>
+
+                <div class="experience-card">
+                    <h3>Junior AI Developer</h3>
+                    <h4>RGC Dynamics Better with AI</h4>
+
+                    <ul>
+                        <li>Contributed to the development of a Rasa-based AI chatbot.</li>
+                        <li>Worked on recommendation system development.</li>
+                        <li>Contributed to image-based analysis and quality assurance testing.</li>
+                    </ul>
+                </div>
             </div>
 
-             <div class="experience-item">
-                <span class="experience-date">30 July 2026 –  27 Aug 2026</span>
-                <h3>Business Analyst Intern</h3>
-                <h4>Yuva Intern by Henry Harvin</h4>
-                <ul>
-                    <li>Completed a four-week Business Analyst internship.</li>
-                    <li>Successfully submitted all four assigned tasks, which were evaluated.</li>
-                    <li>Gained practical exposure to Business Analysis concepts and activities.</li>
-                </ul>
-            </div> 
+            <!-- Data Scientist Trainee -->
+            <div class="experience-item">
+                <div class="experience-date">
+                    JAN 2021 – JAN 2022
+                </div>
+
+                <div class="experience-card">
+                    <h3>Data Scientist Trainee</h3>
+                    <h4>Techolas Technology Pvt. Ltd.</h4>
+
+                    <ul>
+                        <li>Worked on a Fruits and Vegetables Defects Detection project.</li>
+                        <li>Developed a mini project on Animal Extinction Prediction.</li>
+                        <li>Applied data analysis and machine learning concepts through practical project work.</li>
+                    </ul>
+                </div>
+            </div>
 
         </div>
 
-    </section>
+        <!-- Professional Development -->
+        <div class="development-container">
 
-    <section id="development">
-        <h2>Professional Development</h2>
+            <p class="section-subtitle">CONTINUOUS LEARNING</p>
 
-        <div class="experience-container">
-            <div class="experience-item">
-                <span class="experience-date">Aug 2024 – Present</span>
+            <h2>Professional Development</h2>
 
-                <h3>Career Break & Professional  Development</h3>
+            <div class="development-card">
+
+                <span class="experience-date">
+                    AUG 2024 – PRESENT
+                </span>
+
+                <h3>Career Break & Professional Development</h3>
+
+                <h4>Independent Learning & Skill Development</h4>
 
                 <ul>
                     <li>Continued professional learning in Excel, SQL, Power BI, and data analytics.</li>
                     <li>Strengthened practical skills through dashboard development and data analytics projects.</li>
                     <li>Completed relevant learning programs and certifications in Power BI and Data Visualization.</li>
+                    <li>Completed professional learning activities and a Business Analyst internship.</li>
                     <li>Currently developing web development skills through hands-on PHP and Laravel projects.</li>
                 </ul>
-            </div>
-        </div>
-    </section>
 
-    <section id="certifications">
-
-        <h2>Certifications</h2>
-
-        <div class="certifications-container">
-
-            <div class="certification-item">
-                <h3>Deloitte Australia</h3>
-                <p>Data Analytics Job Simulation – Forage (Jul 2026)</p>
-            </div>
-
-            <div class="certification-item">
-                <h3>PwC Switzerland</h3>
-                <p>Power BI Job Simulation – Forage (Aug 2024)</p>
-            </div>
-
-            <div class="certification-item">
-                <h3>Data Visualization with Power BI</h3>
-                <p>Great Learning Academy</p>
-            </div>
-
-            <div class="certification-item">
-                <h3>Data Science with AI</h3>
-                <p>Techolas Technology Pvt. Ltd.</p>
             </div>
 
         </div>
 
     </section>
 
-    <section id="skills">
+<!-- SKILLS -->
+    <section id="skills" class="skills-section">
 
-        <h2>My Skills</h2>
+        <p class="section-subtitle">MY TECHNICAL EXPERTISE</p>
+
+        <h2>Skills & Technologies</h2>
 
         <p class="skills-intro">
-            Technologies and tools I use for data analysis
-            and development.
+            Tools and technologies I use for data analysis,
+            business intelligence, reporting and development.
         </p>
-
 
         <div class="skills-container">
 
             <div class="skill-card">
                 <h3>Excel & MIS Reporting</h3>
-                <p>Excel Fundamentals, SUM, AVERAGE, Basic Formulas, Data Cleaning</p>
+                <p>
+                    Excel Fundamentals, Formulas, SUM, AVERAGE,
+                    Data Cleaning, Basic Reporting
+                </p>
             </div>
 
             <div class="skill-card">
                 <h3>Business Intelligence</h3>
-                <p>Power BI, Dashboard Development, Data Visualization, KPI Reporting, Tableau</p>
+                <p>
+                    Power BI, Dashboard Development, Data Visualization,
+                    KPI Reporting, Tableau
+                </p>
             </div>
 
             <div class="skill-card">
                 <h3>Database Management</h3>
-                <p>SQL, MySQL, Basic Queries, Data Retrieval, Database Fundamentals</p>
+                <p>
+                    SQL, MySQL, Basic Queries, Data Retrieval,
+                    Database Fundamentals
+                </p>
             </div>
 
             <div class="skill-card">
                 <h3>Programming & Data Analysis</h3>
-                <p>Python, Pandas, NumPy, Data Cleaning, Exploratory Data Analysis</p>
+                <p>
+                    Python, Pandas, NumPy, Data Cleaning,
+                    Exploratory Data Analysis
+                </p>
             </div>
 
             <div class="skill-card">
                 <h3>AI & Machine Learning</h3>
-                <p>Machine Learning, Deep Learning, TensorFlow, Scikit-learn, Natural Language Processing (NLP)</p>
+                <p>
+                    Machine Learning, Deep Learning, TensorFlow,
+                    Scikit-learn, Natural Language Processing
+                </p>
             </div>
 
             <div class="skill-card">
                 <h3>Web Development & Automation</h3>
-                <p>Python Flask, Django, Selenium, BeautifulSoup, PHP (Learning), Laravel (Learning)</p>
+                <p>
+                    Flask, Django, Selenium, BeautifulSoup,
+                    PHP (Learning), Laravel (Learning)
+                </p>
             </div>
 
         </div>
 
-
     </section>
 
-    <section id="projects">
+<!-- PROJECTS -->
+    <section id="projects" class="projects-section">
 
-        <h2>My Projects</h2>
+        <p class="section-subtitle">MY WORK</p>
+        <h2>Projects & Portfolio</h2>
 
         <p class="projects-intro">
-            A selection of my data analytics, AI and development projects.
+            A selection of my data analytics, business intelligence,
+            AI and web development projects.
         </p>
 
         <div class="projects-container">
 
             <div class="project-card">
-                <span class="project-number">01</span>
+                <span class="project-number">01 / ANALYTICS</span>
                 <h3>Customer Churn Analysis</h3>
                 <p>
-                    Developed a Power BI dashboard to analyse
-                    customer churn patterns and understand
-                    customer behaviour.
+                    Developed a Power BI dashboard to analyse customer
+                    churn patterns and understand customer behaviour.
                 </p>
-                <div class="project-tools">
-                    Power BI | Data Analytics
-                </div>
+                <div class="project-tools">Power BI | Data Analytics</div>
                 <a href="https://github.com/aleenakv8/Pwc_Task_2"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="github-btn">
-                    View on GitHub →
-                </a>
+                target="_blank" rel="noopener noreferrer"
+                class="github-btn">Customer Churn Analysis Project →</a>
             </div>
 
             <div class="project-card">
-                <span class="project-number">02</span>
+                <span class="project-number">02 / COMPUTER VISION</span>
                 <h3>Apple Defect Detection</h3>
                 <p>
                     An image-based project focused on identifying
                     defects in apples using data science techniques.
                 </p>
-                <div class="project-tools">
-                    Python | Computer Vision | Image Processing
-                </div>
+                <div class="project-tools">Python | Computer Vision | Image Processing</div>
                 <a href="https://github.com/aleenakv8/Apple_defect"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="github-btn">
-                    View on GitHub →
-                </a>
+                target="_blank" rel="noopener noreferrer"
+                class="github-btn">Apple Defect Detection Project →</a>
             </div>
 
             <div class="project-card">
-                <span class="project-number">03</span>
+                <span class="project-number">03 / DATA SCIENCE</span>
                 <h3>Animal Extinction Prediction</h3>
                 <p>
                     A mini project exploring animal extinction
                     prediction using data science techniques.
                 </p>
-                <div class="project-tools">
-                    Python | Data Science
-                </div>
+                <div class="project-tools">Python | Data Science</div>
                 <a href="https://github.com/aleenakv8/animal_extinction_prediction"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="github-btn">
-                    View on GitHub →
-                </a>
+                target="_blank" rel="noopener noreferrer"
+                class="github-btn">Animal Extinction Prediction Project →</a>
             </div>
 
             <div class="project-card">
-                <span class="project-number">04</span>
+                <span class="project-number">04 / ARTIFICIAL INTELLIGENCE</span>
                 <h3>Rasa-Based AI Chatbot</h3>
                 <p>
-                    Currently developing a conversational AI chatbot
-                    using Rasa to understand user messages and provide
-                    relevant responses to customer queries.
+                    Developed a conversational AI chatbot using Rasa,
+                    Python and NLP to answer questions about portfolio
+                    information, skills, education and projects.
                 </p>
-                <div class="project-tools">
-                    Python | Rasa | NLP
-                </div>
-                <span class="project-status">Coming Soon</span>
+                <div class="project-tools">Python | Rasa | NLP</div>
+                <a href="https://github.com/aleenakv8/aleena-portfolio-chatbot"
+                target="_blank" rel="noopener noreferrer"
+                class="github-btn">Rasa-Based AI Chatbot Project →</a>
             </div>
 
             <div class="project-card">
-                <span class="project-number">05</span>
+                <span class="project-number">05 / WEB DEVELOPMENT</span>
                 <h3>Personal Portfolio Website</h3>
                 <p>
-                    My personal portfolio website, built using PHP
-                    and Laravel to showcase my education, technical
-                    skills, projects and professional profile.
+                    A personal portfolio built using PHP and Laravel
+                    to showcase my professional profile, skills,
+                    projects and contact information.
                 </p>
-                <div class="project-tools">
-                    PHP | Laravel | HTML | CSS
-                </div>
-
+                <div class="project-tools">PHP | Laravel | HTML | CSS</div>
                 <a href="https://github.com/aleenakv8/aleena-portfolio"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="github-btn">
-                    View on GitHub →
-                </a>
-
+                target="_blank" rel="noopener noreferrer"
+                class="github-btn">Personal Portfolio Website Project →</a>
             </div>
 
-            <!-- Project 6 -->
             <div class="project-card">
-                <span class="project-number">06</span>
-
+                <span class="project-number">06 / BUSINESS INTELLIGENCE</span>
                 <h3>Call Centre Trends Dashboard</h3>
-
                 <p>
                     A Power BI dashboard analysing call centre
                     performance, customer satisfaction and
                     operational KPIs.
                 </p>
-
-                <div class="project-tools">
-                    Power BI | Data Visualization | KPI Reporting
-                </div>
-
+                <div class="project-tools">Power BI | Data Visualization | KPI Reporting</div>
                 <a href="https://github.com/aleenakv8/Pwc_Task_1"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="github-btn">
-                    View on GitHub →
-                </a>
+                target="_blank" rel="noopener noreferrer"
+                class="github-btn">Call Centre Trends Dashboard Project →</a>
             </div>
 
-            <!-- Project 7 -->
             <div class="project-card">
-                <span class="project-number">07</span>
-
+                <span class="project-number">07 / HR ANALYTICS</span>
                 <h3>Diversity & Inclusion Dashboard</h3>
-
                 <p>
                     A Power BI dashboard exploring workforce
                     diversity and inclusion metrics to support
                     data-driven HR analysis.
                 </p>
+                <div class="project-tools">Power BI | HR Analytics | Data Visualization</div>
+                <a href="https://github.com/aleenakv8/Pwc_Task_3"
+                target="_blank" rel="noopener noreferrer"
+                class="github-btn">Diversity & Inclusion Dashboard Project →</a>
+            </div>
+
+            <div class="project-card">
+                <span class="project-number">08 / MIS REPORTING</span>
+
+                <h3>MIS Report Automation</h3>
+
+                <p>
+                    Developed an MIS reporting automation project to
+                    streamline report preparation and improve reporting
+                    efficiency.
+                </p>
 
                 <div class="project-tools">
-                    Power BI | HR Analytics | Data Visualization
+                    MIS Reporting | Report Automation
                 </div>
 
-                <a href="https://github.com/aleenakv8/Pwc_Task_3"
+                <a href="https://github.com/aleenakv8/Project-1-MIS-Report-Automation"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="github-btn">
-                    View on GitHub →
+                    MIS Report Automation Project →
                 </a>
+            </div>
+
+            <div class="project-card">
+                <span class="project-number">09 / MACHINE LEARNING</span>
+
+                <h3>Similar Product Recommendation System</h3>
+
+                <p>
+                    Developed a Python-based recommendation system
+                    to identify and suggest similar products based
+                    on product similarity.
+                </p>
+
+                <div class="project-tools">
+                    Python | Machine Learning | Recommendation Systems
+                </div>
+
+                <a href="https://github.com/aleenakv8/Recommendation_1"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="github-btn">
+                    Similar Product Recommendation System Project →
+                </a>
+            </div>
+        </div>
+    </section>
+
+<!-- EDUCATION -->
+    <section id="education" class="education-section">
+
+        <p class="section-subtitle">MY ACADEMIC BACKGROUND</p>
+
+        <h2 class="education-title">Education</h2>
+
+        <p class="education-intro">
+            My academic qualifications and professional training.
+        </p>
+
+        <div class="education-container">
+
+            <div class="education-item">
+                <span class="education-number">01</span>
+
+                <h3>Bachelor of Computer Applications (BCA)</h3>
+
+                <h4>Bharathiar University, Coimbatore</h4>
+
+                <p class="education-period">
+                    Graduation | 2017 – 2020
+                </p>
+            </div>
+
+            <div class="education-item">
+                <span class="education-number">02</span>
+
+                <h3>Data Science with AI</h3>
+
+                <h4>Techolas Technology Pvt. Ltd.</h4>
+
+                <p class="education-period">
+                    Professional Training | 6 Months, 2021
+                </p>
             </div>
 
         </div>
 
     </section>
 
-    <section id="contact">
+<!-- CERTIFICATION -->
+    <section id="certifications" class="certifications-section">
 
-        <h2 style="font-size: 32px;">
-            Contact Me
-        </h2>
+        <p class="section-subtitle">PROFESSIONAL LEARNING</p>
 
-        <p style="font-size: 17px; margin-bottom: 20px;">
-            Interested in working together or discussing an opportunity?
-            Feel free to connect with me.
+        <h2 class="certifications-title">Certifications & Training</h2>
+
+        <p class="certifications-intro">
+            Professional learning programs and certifications
+            that support my knowledge of data analytics and business intelligence.
         </p>
 
-        <div class="contact-links">
+        <div class="certifications-container">
 
+            <div class="certification-item">
+                <span class="certification-number">01</span>
+                <h3>Data Analytics Job Simulation</h3>
+                <h4>Deloitte Australia</h4>
+                <p>Forage | July 2026</p>
+            </div>
 
-            <a href="mailto:aleenakv8@gmail.com">
-                <i class="fa-solid fa-envelope"></i>
-                Email Me
-            </a>
+            <div class="certification-item">
+                <span class="certification-number">02</span>
+                <h3>Power BI Job Simulation</h3>
+                <h4>PwC Switzerland</h4>
+                <p>Forage | August 2024</p>
+            </div>
 
-            <a href="https://www.linkedin.com/in/aleena-kv/"
-            target="_blank" rel="noopener noreferrer">
-                <i class="fa-brands fa-linkedin"></i>
-                LinkedIn
-            </a>
+            <div class="certification-item">
+                <span class="certification-number">03</span>
+                <h3>Data Visualization with Power BI</h3>
+                <h4>Great Learning Academy</h4>
+                <p>Professional Learning Program</p>
+            </div>
 
-            <a href="https://github.com/aleenakv8"
-            target="_blank" rel="noopener noreferrer">
-                <i class="fa-brands fa-github"></i>
-                GitHub
-            </a>
-
+            <div class="certification-item">
+                <span class="certification-number">04</span>
+                <h3>Data Science with AI</h3>
+                <h4>Techolas Technology Pvt. Ltd.</h4>
+                <p>Professional Training</p>
+            </div>
 
         </div>
 
     </section>
-    
 
+<!-- CONTACT -->
+    <section id="contact" class="contact-section">
+
+        <!-- LEFT COLUMN -->
+        <div class="contact-left">
+
+            <h2>Contact Me</h2>
+
+            <p>
+                Interested in working together?
+                Feel free to connect with me.
+            </p>
+
+            <div class="contact-links">
+
+                <a href="mailto:aleenakv8@gmail.com">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                        aria-hidden="true">
+                        <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+                        <path d="m3 7 9 6 9-6"></path>
+                    </svg>
+                    Email Me
+                </a>
+
+                <a href="https://www.linkedin.com/in/aleena-kv/" target="_blank" rel="noopener noreferrer">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2ZM8.34 18H5.67V9.42h2.67ZM7 8.25a1.55 1.55 0 1 1 0-3.1 1.55 1.55 0 0 1 0 3.1ZM18.34 18h-2.67v-4.17c0-1-.02-2.28-1.39-2.28-1.39 0-1.6 1.09-1.6 2.21V18h-2.67V9.42h2.56v1.17h.04a2.81 2.81 0 0 1 2.53-1.39c2.7 0 3.2 1.78 3.2 4.09Z"></path>
+                    </svg>
+                    LinkedIn
+                </a>
+
+                <a href="https://github.com/aleenakv8" target="_blank" rel="noopener noreferrer">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.1c-3.1.67-3.76-1.32-3.76-1.32-.51-1.29-1.24-1.63-1.24-1.63-1.02-.7.08-.69.08-.69 1.12.08 1.71 1.15 1.71 1.15 1 1.7 2.62 1.21 3.26.93.1-.72.39-1.21.71-1.49-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.15a10.6 10.6 0 0 1 5.55 0c2.11-1.45 3.05-1.15 3.05-1.15.61 1.54.23 2.68.11 2.96.72.78 1.15 1.78 1.15 3 0 4.29-2.61 5.23-5.1 5.51.4.35.76 1.03.76 2.08v3.08c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"></path>
+                    </svg>
+                    GitHub
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- RIGHT COLUMN -->
+        <div class="contact-right">
+
+            <h3>Send Me a Message</h3>
+
+            @if (session('success'))
+                <p class="contact-success">
+                    {{ session('success') }}
+                </p>
+            @endif
+
+            @if ($errors->any())
+                <div class="contact-errors">
+                    <p>Please correct the following errors:</p>
+                    <ul>
+                        @foreach ($errors->all() as $error)
+                            <li>{{ $error }}</li>
+                        @endforeach
+                    </ul>
+                </div>
+            @endif
+
+            <form action="{{ route('contact.store') }}" method="POST">
+                @csrf
+
+                <div class="contact-form-grid">
+
+                    <div class="form-group">
+                        <label for="name">Your Name</label>
+                        <input type="text" id="name" name="name"
+                            value="{{ old('name') }}"
+                            placeholder="Enter your name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Your Email</label>
+                        <input type="email" id="email" name="email"
+                            value="{{ old('email') }}"
+                            placeholder="Enter your email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="subject">Subject</label>
+                        <input type="text" id="subject" name="subject"
+                            value="{{ old('subject') }}"
+                            placeholder="Enter subject">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Your Message</label>
+                        <textarea id="message" name="message"
+                            rows="3"
+                            aria-label="Type your message to Aleena's assistant"
+                            placeholder="Write your message..."
+                            required>{{ old('message') }}</textarea>
+                    </div>
+
+                </div>
+
+                <button type="submit" class="contact-submit">
+                    Send Message
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                        aria-hidden="true">
+                        <path d="m22 2-7 20-4-9-9-4Z"></path>
+                        <path d="M22 2 11 13"></path>
+                    </svg>
+                </button>
+
+            </form>
+
+        </div>
+
+    </section>
+</main>
     <script>
         document.querySelectorAll('nav a').forEach(link => {
             link.addEventListener('click', function(event) {
@@ -1089,11 +677,433 @@
         });
     </script>
 
-<footer>
+
+<!-- FOOTER -->
+<footer class="site-footer">
     <p>© 2026 Aleena K.V. All Rights Reserved.</p>
     <p>Designed & Developed by Aleena K.V.</p>
 </footer>
 
+
+<!-- Rasa Chatbot -->
+<div id="chatbot-container">
+
+<!-- Welcome popup -->
+    <div id="chatbot-welcome">
+        Hi! 👋 I'm Aleena's Assistant.
+        <br>
+        What would you like to know?
+        <button onclick="dismissWelcome()">×</button>
+    </div>
+
+<!-- Floating chatbot icon -->
+    <button id="chatbot-toggle" onclick="toggleChatbot()">
+        <img src="{{ asset('optimized/akv-chatbot.webp') }}" alt="AKV Assistant">
+    </button>
+
+<!-- Chatbot window -->
+    <div id="chatbot-window">
+
+        <!-- 1. Header -->
+        <div id="chatbot-header">
+            <span>Aleena's Virtual Assistant</span>
+            <button onclick="toggleChatbot()">×</button>
+        </div>
+
+        <!-- 2. Chat messages and FAQ -->
+        <div id="chatbot-messages">
+
+            <!-- Welcome message -->
+            <div class="bot-message">
+                Hello! 👋 Welcome to Aleena's portfolio.
+                What would you like to know?
+            </div>
+
+            <!-- FAQ topics -->
+            <div id="chatbot-suggestions">
+                <p class="suggestion-heading">SELECT A TOPIC</p>
+
+                <button class="suggestion-btn"
+                    onclick="sendSuggestedMessage('Tell me about Aleena')">
+                    <span>👩</span> About Aleena
+                </button>
+
+                <button class="suggestion-btn"
+                    onclick="sendSuggestedMessage('What is her education?')">
+                    <span>🎓</span> Education
+                </button>
+
+                <button class="suggestion-btn"
+                    onclick="sendSuggestedMessage('What are her skills?')">
+                    <span>💻</span> Skills
+                </button>
+
+                <button class="suggestion-btn"
+                    onclick="sendSuggestedMessage('Tell me about her projects')">
+                    <span>📁</span> Projects
+                </button>
+
+                <button class="suggestion-btn"
+                    onclick="sendSuggestedMessage('How can I contact Aleena?')">
+                    <span>✉️</span> Contact
+                </button>
+            </div>
+
+            <!-- Follow-up questions -->
+            <div id="chatbot-followups"></div>
+
+        </div>
+
+        <!-- 3. Message input -->
+        <div id="chatbot-input-area">
+            <input
+                type="text"
+                id="chatbot-input"
+                placeholder="Type your message..."
+                onkeydown="if(event.key === 'Enter') sendMessage()"
+            >
+            <button id="chatbot-send" onclick="sendMessage()">Send</button>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    function toggleChatbot() {
+        const chatWindow = document.getElementById('chatbot-window');
+        const welcome = document.getElementById('chatbot-welcome');
+
+        const isOpen = chatWindow.style.display === 'block';
+
+        chatWindow.style.display = isOpen ? 'none' : 'block';
+        welcome.style.display = 'none';
+    }
+
+    function dismissWelcome() {
+        document.getElementById('chatbot-welcome').style.display = 'none';
+    }
+
+
+    function showFollowUpQuestions(message) {
+        const followups = document.getElementById('chatbot-followups');
+        const messages = document.getElementById('chatbot-messages');
+
+        followups.innerHTML = '';
+
+        let questions = [];
+        const text = message.toLowerCase();
+
+        if (text.includes('about aleena')) {
+            questions = [
+                'What is her education?',
+                'What are her skills?',
+                'Tell me about her experience'
+            ];
+        }
+        else if (text.includes('education')) {
+            questions = [
+                'What are her skills?',
+                'Tell me about her experience',
+                'Tell me about her projects'
+            ];
+        }
+        else if (text.includes('skills')) {
+            questions = [
+                'Programming Languages',
+                'Data Analytics Tools',
+                'Machine Learning and AI',
+                'Web Development'
+            ];
+        }
+        else if (text.includes('projects')) {
+            questions = [
+                'Customer Churn Analysis',
+                'Apple Defect Detection',
+                'Animal Extinction Prediction',
+                'Rasa-Based AI Chatbot',
+                'Personal Portfolio Website',
+                'Call Centre Trends Dashboard',
+                'Diversity & Inclusion Dashboard',
+                'MIS Report Automation',
+                'Similar Product Recommendation System'
+            ];
+        }
+        else if (text.includes('contact')) {
+            questions = [
+                'Email Aleena',
+                'LinkedIn Profile',
+                'GitHub Profile'
+            ];
+        }
+        else if (text.includes('experience')) {
+            questions = [
+                'Python Developer - Willowy Solutions',
+                'Junior AI Developer - RGC Dynamics',
+                'Data Scientist Trainee - Techolas Technology',
+                'Business Analyst Intern - Yuva Intern'
+            ];
+        }
+
+        if (questions.length > 0) {
+            const heading = document.createElement('p');
+            heading.className = 'suggestion-heading';
+            heading.textContent = 'YOU MAY ALSO ASK';
+
+            followups.appendChild(heading);
+
+            questions.forEach(question => {
+                const button = document.createElement('button');
+
+                button.className = 'suggestion-btn';
+                button.textContent = question;
+
+                button.onclick = function () {
+                    sendSuggestedMessage(question);
+                };
+
+                followups.appendChild(button);
+            });
+        }
+
+        // IMPORTANT: Always move follow-up buttons
+        // below the latest chatbot response.
+        messages.appendChild(followups);
+
+        messages.scrollTop = messages.scrollHeight;
+    }
+
+
+
+
+
+    function sendSuggestedMessage(message) {
+        const originalSuggestions =
+            document.getElementById('chatbot-suggestions');
+
+        const followups =
+            document.getElementById('chatbot-followups');
+
+        // Hide the original FAQ buttons
+        originalSuggestions.style.display = 'none';
+
+        // Remove previous follow-up questions
+        followups.innerHTML = '';
+
+        // Send the selected question
+        document.getElementById('chatbot-input').value = message;
+
+        sendMessage();
+    }
+
+
+
+
+
+    async function sendMessage(hideUserMessage = false) {
+
+        const input = document.getElementById('chatbot-input');
+        const sendButton = document.getElementById('chatbot-send');
+        const suggestions = document.querySelectorAll('.suggestion-btn');
+        const messages = document.getElementById('chatbot-messages');
+        const message = input.value.trim();
+
+        if (!message || input.disabled) return;
+
+        input.disabled = true;
+        sendButton.disabled = true;
+        suggestions.forEach(button => button.disabled = true);
+
+        /*const userMessage = document.createElement('div');
+        userMessage.className = 'user-message';
+        userMessage.textContent = message;
+        messages.appendChild(userMessage);*/
+        // Hide technical Rasa category commands
+        if (!hideUserMessage) {
+            const userMessage = document.createElement('div');
+            userMessage.className = 'user-message';
+            userMessage.textContent = message;
+            messages.appendChild(userMessage);
+        }
+
+        input.value = '';
+        messages.scrollTop = messages.scrollHeight;
+
+        try {
+            const csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
+
+            const response = await fetch('/chat', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRF-TOKEN': csrfToken,
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify({
+                    sender: 'portfolio-visitor',
+                    message: message
+                })
+            });
+
+            if (!response.ok) {
+                throw new Error('Could not connect to chatbot.');
+            }
+
+            const data = await response.json();
+
+            if (data.length === 0) {
+                const botMessage = document.createElement('div');
+                botMessage.className = 'bot-message';
+                botMessage.textContent = 'Sorry, I could not find an answer.';
+                messages.appendChild(botMessage);
+            }
+
+            data.forEach(reply => {
+
+                /*const botMessage = document.createElement('div');
+                botMessage.className = 'bot-message';
+                botMessage.textContent = reply.text || '';
+                messages.appendChild(botMessage);*/
+
+                const botMessage = document.createElement('div');
+                botMessage.className = 'bot-message';
+
+                const isContactResponse =
+                    message.toLowerCase().includes('contact') &&
+                    (reply.text || '').includes('aleenakv8@gmail.com');
+
+                if (isContactResponse) {
+                    botMessage.textContent = 'You can connect with Aleena through:';
+                } else {
+                    botMessage.textContent = reply.text || '';
+                }
+
+                messages.appendChild(botMessage);
+
+                // Contact icon buttons
+                if (isContactResponse) {
+
+                    const contactButtons = document.createElement('div');
+                    contactButtons.className = 'chatbot-contact-icons';
+
+                    const contacts = [
+                        {
+                            icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                aria-hidden="true">
+                                <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+                                <path d="m3 7 9 6 9-6"></path>
+                            </svg>`,
+                            label: 'Email Aleena',
+                            url: 'mailto:aleenakv8@gmail.com'
+                        },
+                        {
+                            icon: `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2ZM8.34 18H5.67V9.42h2.67ZM7 8.25a1.55 1.55 0 1 1 0-3.1 1.55 1.55 0 0 1 0 3.1ZM18.34 18h-2.67v-4.17c0-1-.02-2.28-1.39-2.28-1.39 0-1.6 1.09-1.6 2.21V18h-2.67V9.42h2.56v1.17h.04a2.81 2.81 0 0 1 2.53-1.39c2.7 0 3.2 1.78 3.2 4.09Z"></path>
+                            </svg>`,
+                            label: 'LinkedIn',
+                            url: 'https://www.linkedin.com/in/aleena-kv/'
+                        },
+                        {
+                            icon: `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.1c-3.1.67-3.76-1.32-3.76-1.32-.51-1.29-1.24-1.63-1.24-1.63-1.02-.7.08-.69.08-.69 1.12.08 1.71 1.15 1.71 1.15 1 1.7 2.62 1.21 3.26.93.1-.72.39-1.21.71-1.49-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.15a10.6 10.6 0 0 1 5.55 0c2.11-1.45 3.05-1.15 3.05-1.15.61 1.54.23 2.68.11 2.96.72.78 1.15 1.78 1.15 3 0 4.29-2.61 5.23-5.1 5.51.4.35.76 1.03.76 2.08v3.08c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"></path>
+                            </svg>`,
+                            label: 'GitHub',
+                            url: 'https://github.com/aleenakv8'
+                        }
+                    ];
+
+                    contacts.forEach(contact => {
+
+                        const link = document.createElement('a');
+                        link.className = 'chatbot-contact-icon';
+                        link.href = contact.url;
+                        link.title = contact.label;
+                        link.setAttribute('aria-label', contact.label);
+
+                        if (!contact.url.startsWith('mailto:')) {
+                            link.target = '_blank';
+                            link.rel = 'noopener noreferrer';
+                        }
+
+                        link.innerHTML = contact.icon;
+
+                        contactButtons.appendChild(link);
+
+                    });
+
+                    messages.appendChild(contactButtons);
+                }
+
+
+                // Display Rasa response buttons
+                if (reply.buttons && reply.buttons.length > 0) {
+
+                    reply.buttons.forEach(button => {
+
+                        if (!button.title || !button.payload) return;
+
+                        // GitHub project link
+                        if (button.payload.startsWith('https://')) {
+
+                            const projectLink = document.createElement('a');
+                            projectLink.className = 'project-link-btn';
+                            projectLink.textContent = button.title;
+                            projectLink.href = button.payload;
+                            projectLink.target = '_blank';
+                            projectLink.rel = 'noopener noreferrer';
+
+                            messages.appendChild(projectLink);
+
+
+                        } else {
+
+                            // Rasa category selection button
+                            const categoryButton = document.createElement('button');
+                            categoryButton.className = 'suggestion-btn';
+
+                            // Display a friendly category name
+                            categoryButton.textContent = button.title
+                                .replace(/^\/select_category_/, '')
+                                .replace(/_/g, ' ')
+                                .replace(/\b\w/g, char => char.toUpperCase());
+
+                            categoryButton.onclick = () => {
+                                input.value = button.payload;
+                                sendMessage(true);
+                            };
+
+                            messages.appendChild(categoryButton);
+                        }
+
+
+                    });
+                }
+
+            });
+
+            /*showFollowUpQuestions(message);*/
+
+        } catch (error) {
+
+            const errorMessage = document.createElement('div');
+            errorMessage.className = 'bot-message';
+            errorMessage.textContent =
+                'Sorry, I cannot connect right now. Please try again.';
+            messages.appendChild(errorMessage);
+
+        } finally {
+
+            input.disabled = false;
+            sendButton.disabled = false;
+            suggestions.forEach(button => button.disabled = false);
+
+            input.focus();
+            messages.scrollTop = messages.scrollHeight;
+        }
+    }
+
+
+</script>
 
 </body>
 </html>
