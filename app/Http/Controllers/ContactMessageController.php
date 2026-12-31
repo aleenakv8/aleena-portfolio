@@ -4,8 +4,8 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\ContactMessage;
-use App\Mail\ContactMessageMail;
-use Illuminate\Support\Facades\Mail;
+//use App\Mail\ContactMessageMail;
+//use Illuminate\Support\Facades\Mail;
 
 class ContactMessageController extends Controller
 {
@@ -20,8 +20,8 @@ class ContactMessageController extends Controller
 
         $contactMessage = ContactMessage::create($validated);
 
-        Mail::to('aleena.biprojects@gmail.com')
-            ->send(new ContactMessageMail($contactMessage));
+       // Mail::to('aleena.biprojects@gmail.com')
+          //  ->send(new ContactMessageMail($contactMessage));
 
         return redirect('/')
             ->with('success', 'Thank you! Your message has been sent successfully.');
